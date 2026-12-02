@@ -10,6 +10,12 @@ https://github.com/pact-foundation/pact-reference/tree/master/rust/pact_consumer
 
 ## Changelog
 
+## [1.4.12](https://github.com/pact-foundation/pact-reference/compare/pact_consumer-v1.4.11...pact_consumer-v1.4.12) - _2026-12-02_
+
+### 🛠️ Miscellaneous Tasks
+
+
+
 ## [1.4.11](https://github.com/pact-foundation/pact-reference/compare/pact_consumer-v1.4.10...pact_consumer-v1.4.11) - _2026-10-21_
 
 ### 🛠️ Miscellaneous Tasks
