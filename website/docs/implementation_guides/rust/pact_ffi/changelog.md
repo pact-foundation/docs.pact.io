@@ -10,6 +10,11 @@ https://github.com/pact-foundation/pact-reference/tree/master/rust/pact_ffi
 
 ## Changelog
 
+## [0.5.14](https://github.com/pact-foundation/pact-reference/compare/pact_ffi-v0.5.13...pact_ffi-v0.5.14) - _2026-12-02_
+
+### 🛠️ Miscellaneous Tasks
+
+
 ## [0.5.13](https://github.com/pact-foundation/pact-reference/compare/pact_ffi-v0.5.12...pact_ffi-v0.5.13) - _2026-11-13_
 
 ### 🚀 Features
