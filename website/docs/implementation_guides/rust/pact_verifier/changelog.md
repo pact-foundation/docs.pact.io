@@ -10,6 +10,12 @@ https://github.com/pact-foundation/pact-reference/tree/master/rust/pact_verifier
 
 ## Changelog
 
+## [1.6.1](https://github.com/pact-foundation/pact-reference/compare/pact_verifier-v1.6.0...pact_verifier-v1.6.1) - _2026-12-02_
+
+### 🐛 Bug Fixes
+
+
+
 ## [1.6.0](https://github.com/pact-foundation/pact-reference/compare/pact_verifier-v1.5.0...pact_verifier-v1.6.0) - _2026-11-13_
 
 ### 🚀 Features
