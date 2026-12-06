@@ -32,6 +32,10 @@ These hands-on labs walk you through an example problem from start to finish, ex
 * [.NET](https://github.com/pact-foundation/pact-workshop-dotnet)
 * [Android](https://github.com/DiUS/pact-workshop-android)
 
+## Community workshops
+
+* [Python: contract test an asynchronous REST task](https://github.com/shisan12323/giky-api-postman-starter/tree/ce0eb9ace605dbd3918e8c129d21b41fd10d914a/guides/pact-async-rest). Generate a Pact V4 contract, verify it against a local HTTP fixture and observe the failure when a 429 response omits `Retry-After`.
+
 ## Examples
 
 We have created a number of example projects that you can use as references for your rolling out your contract-testing initiatives.
