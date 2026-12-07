@@ -6,6 +6,42 @@ custom_edit_url: https://github.com/pact-foundation/pact-js/edit/master/CHANGELO
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [17.1.4](https://github.com/pact-foundation/pact-js/compare/v17.1.3...v17.1.4) (2026-09-07)
+
+### Fixes and Improvements
+
+* **deps-dev:** bump fast-xml-parser from 4.5.6 to 5.7.0 in /examples/xml ([1cc3cbc](https://github.com/pact-foundation/pact-js/commit/1cc3cbc684bc83cbf521e3874a8a81837e41f89f))
+* **deps:** update to pact-core 20.1.1 ([#1936](https://github.com/pact-foundation/pact-js/issues/1936)) ([f7dd6de](https://github.com/pact-foundation/pact-js/commit/f7dd6de524a7ae0d01292c0bcb1f715e3eb7e98e))
+## [17.1.3](https://github.com/pact-foundation/pact-js/compare/v17.1.2...v17.1.3) (2026-08-26)
+
+### Fixes and Improvements
+
+* **verifier:** accept lifecycle state handlers ([#1876](https://github.com/pact-foundation/pact-js/issues/1876)) ([15bea78](https://github.com/pact-foundation/pact-js/commit/15bea78090ba19478369c3374cbc22d22bee7763))
+## [17.1.2](https://github.com/pact-foundation/pact-js/compare/v17.1.1...v17.1.2) (2026-08-11)
+
+### Fixes and Improvements
+
+* revert chalk to v4 due to esm ([#1920](https://github.com/pact-foundation/pact-js/issues/1920)) ([1365c83](https://github.com/pact-foundation/pact-js/commit/1365c83dba61e4708e79d09b394abe645ac2c26e))
+## [17.1.1](https://github.com/pact-foundation/pact-js/compare/v17.1.0...v17.1.1) (2026-08-10)
+
+### Fixes and Improvements
+
+* **deps:** bump qs from 6.15.1 to 6.15.3 in /examples/xml ([#1817](https://github.com/pact-foundation/pact-js/issues/1817)) ([8756f55](https://github.com/pact-foundation/pact-js/commit/8756f55e327830f2a03981d3550ce58947324501))
+## [17.1.0](https://github.com/pact-foundation/pact-js/compare/v17.0.1...v17.1.0) (2026-08-06)
+
+### Features
+
+* **matchers:** add V2 convenience matchers to V3 ([#1875](https://github.com/pact-foundation/pact-js/issues/1875)) ([187e9b9](https://github.com/pact-foundation/pact-js/commit/187e9b9c185b334c07ca383a20c700036096f115))
+* **verifier:** support mTLS client certificates ([#1871](https://github.com/pact-foundation/pact-js/issues/1871)) ([674e5e3](https://github.com/pact-foundation/pact-js/commit/674e5e3cb959d1fbd601c27179fb94e88a5c18af))
+
+### Fixes and Improvements
+
+* **deps:** update dependency chalk to v6 ([#1899](https://github.com/pact-foundation/pact-js/issues/1899)) ([5300d09](https://github.com/pact-foundation/pact-js/commit/5300d09c417086ddb8f8827874fcfea2d47ffc76))
+* **deps:** update dependency https-proxy-agent to v9 ([b615a14](https://github.com/pact-foundation/pact-js/commit/b615a14d4ca71e3b7ccb7c65789ba94dfce8451b))
+* **deps:** update to pact-core 20.1.0 ([8b8888f](https://github.com/pact-foundation/pact-js/commit/8b8888f0b3dda5b90c726060b8694da182d1fc28))
+* **deps:** update to pact-core 20.1.0 ([0b54d29](https://github.com/pact-foundation/pact-js/commit/0b54d29848e9238809f7198ed2d761c04a1082d4))
+* pact-core imports now in dist not src ([bdaeddf](https://github.com/pact-foundation/pact-js/commit/bdaeddf1b35e42bf59bdf8d03b3907434231928a))
+* pact-core imports now in dist not src ([bd9e7a4](https://github.com/pact-foundation/pact-js/commit/bd9e7a4486e00cdd09ebdfcd7dd4f63a1d8d273c))
 ## [17.0.1](https://github.com/pact-foundation/pact-js/compare/v17.0.0...v17.0.1) (2026-07-01)
 
 
