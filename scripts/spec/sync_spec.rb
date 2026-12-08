@@ -9,8 +9,9 @@ RSpec.describe "UrlAbsolutizer" do
   let(:source_repository_slug) { "foo/bar" }
   let(:link_transformer) { ->(path) { "foo/" + path.downcase.chomp('.md') } }
   let(:contents_source_path) { "dir1/somefile.md" }
+  let(:branch) { "master" }
 
-  subject { UrlAbsolutizer.absolutize_links(contents, source_repository_slug, link_transformer, contents_source_path, source_paths) }
+  subject { UrlAbsolutizer.absolutize_links(contents, source_repository_slug, link_transformer, contents_source_path, source_paths, branch) }
 
   context "when the URL is for a file that has not been synced to the docs" do
     it "modifies the link to point to the file in the repository" do
@@ -95,7 +96,7 @@ RSpec.describe "UrlAbsolutizer" do
     end
   end
 
-  context "when the URL blah" do
+  context "when the URL is a commit link relative to the repository root" do
     let(:contents) do
       "* print out helpful error message for 403   ([5d5a18a](/../../commit/5d5a18a))"
     end
@@ -105,13 +106,73 @@ RSpec.describe "UrlAbsolutizer" do
     end
   end
 
-  context "when the URL blah" do
-    let(:contents) do
-      "* print out helpful error message for 403   ([5d5a18a](/../../commit/5d5a18a))"
-    end
+  context "when the source repository uses a branch other than master" do
+    let(:branch) { "main" }
 
-    it "resolves the path" do
-      expect(subject).to eq "* print out helpful error message for 403   ([5d5a18a](https://github.com/foo/bar/commit/5d5a18a))"
+    it "links to the file on that branch" do
+      expect(subject).to eq " [CONTRIBUTING](https://github.com/foo/bar/blob/main/CONTRIBUTING.md) "
     end
+  end
+
+  context "when the URL is an image that has not been synced to the docs" do
+    let(:contents) { "![diagram](docs/diagram.png)" }
+
+    it "links to the raw image in the repository" do
+      expect(subject).to eq "![diagram](https://github.com/foo/bar/blob/master/docs/diagram.png?raw=true)"
+    end
+  end
+end
+
+RSpec.describe "MarkdownFileContents#escape_mdx_expressions" do
+  subject do
+    contents = MarkdownFileContents.new(lines)
+    contents.escape_mdx_expressions
+    contents.lines
+  end
+
+  context "with braces in plain text" do
+    let(:lines) { ["* support ${pactbroker.pactUrl} and /webhooks/{uuid}"] }
+
+    it "escapes them" do
+      expect(subject).to eq ["* support $\\{pactbroker.pactUrl\\} and /webhooks/\\{uuid\\}"]
+    end
+  end
+
+  context "with braces in inline code" do
+    let(:lines) { ["* the `diff/version/{version}` resource"] }
+
+    it "leaves them alone" do
+      expect(subject).to eq lines
+    end
+  end
+
+  context "with braces in a fenced code block, including one in a blockquote" do
+    let(:lines) { ["```json", "{ \"a\": 1 }", "```", "> ```diff", ">  {", "> ```", "{after}"] }
+
+    it "only escapes braces outside the fences" do
+      expect(subject).to eq ["```json", "{ \"a\": 1 }", "```", "> ```diff", ">  {", "> ```", "\\{after\\}"]
+    end
+  end
+
+  context "with braces that are already escaped" do
+    let(:lines) { ["\\{already\\}"] }
+
+    it "does not escape them twice" do
+      expect(subject).to eq lines
+    end
+  end
+end
+
+RSpec.describe "MarkdownFileContents#escape_mdx_expressions with angle brackets" do
+  subject do
+    contents = MarkdownFileContents.new(lines)
+    contents.escape_mdx_expressions
+    contents.lines
+  end
+
+  let(:lines) { ["* pin libc <0.2.187 and a < b", "<details>", "</details>", "`a <1`"] }
+
+  it "escapes a '<' that cannot start a tag and leaves real tags and inline code alone" do
+    expect(subject).to eq ["* pin libc &lt;0.2.187 and a &lt; b", "<details>", "</details>", "`a <1`"]
   end
 end

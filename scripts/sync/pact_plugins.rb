@@ -50,7 +50,7 @@ CUSTOM_ACTIONS = [
                                                             md_file_contents.escape_things_that_look_like_jsx_tags
                                                           }],
   [->(path) { path.include?('proposals') && path.downcase.include?('readme') },  lambda { |md_file_contents|                                                       
-                                                      md_file_contents.fields[:title] = "Overview" 
+                                                      md_file_contents.fields[:title] = "Overview"
                                                     }],
   ["cli/README.md", ->(md_file_contents) { md_file_contents.fields[:title] = "Pact Plugin" } ],
   ["cli/CHANGELOG.md", ->(md_file_contents) { md_file_contents.fields[:title] = "pact-plugin-cli" } ],
@@ -59,4 +59,5 @@ CUSTOM_ACTIONS = [
 
 FileUtils.mkdir_p DESTINATION_DIR
 
-sync(SOURCE_REPO, INCLUDE, IGNORE, TRANSFORM_PATH, CUSTOM_ACTIONS, 'main')
+# READMEs are synced without a slug, so links to them must use the folder URL
+sync(SOURCE_REPO, INCLUDE, IGNORE, TRANSFORM_PATH, CUSTOM_ACTIONS, 'main', readme_links_to_folder: true)

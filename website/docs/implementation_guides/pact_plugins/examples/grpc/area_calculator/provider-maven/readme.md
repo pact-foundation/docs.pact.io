@@ -21,7 +21,7 @@ class](https://github.com/pact-foundation/pact-plugins/blob/main/server/src/main
 
 ## gRPC plugin
 
-To run the test in this project, it requires the gRPC plugin to be installed. See the [documentation on that plugin](https://github.com/pactflow/pact-protobuf-plugin#installation).
+To run the test in this project, it requires the gRPC plugin to be installed. See the [documentation on that plugin](https://github.com/pact-foundation/pact-protobuf-plugin#installation).
 
 ## Pact verification test
 

@@ -6,7 +6,7 @@ custom_edit_url: https://github.com/pact-foundation/pact-plugins/edit/main/docs/
 <!-- This file has been synced from the pact-foundation/pact-plugins repository. Please do not edit it directly. The URL of the source file can be found in the custom_edit_url value above -->
 
 > [!NOTE]
-> **Implementation phase:** Phase 2 (observability). Deliver after Phase 1 ([004](/implementation_guides/pact_plugins/docs/proposals/proposal_004_verification_contract_cleanup), [005](/implementation_guides/pact_plugins/docs/proposals/proposal_005_plugin_capability_negotiation_and_versioning)) but before the new functionality proposals in Phase 3. See the [proposals README](/implementation_guides/pact_plugins/docs/proposals/readme) for the full delivery order.
+> **Implementation phase:** Phase 2 (observability). Deliver after Phase 1 ([004](/implementation_guides/pact_plugins/docs/proposals/proposal_004_verification_contract_cleanup), [005](/implementation_guides/pact_plugins/docs/proposals/proposal_005_plugin_capability_negotiation_and_versioning)) but before the new functionality proposals in Phase 3. See the [proposals README](/implementation_guides/pact_plugins/docs/proposals) for the full delivery order.
 
 ## Summary
 

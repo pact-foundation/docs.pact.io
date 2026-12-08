@@ -7,7 +7,8 @@ CLI_DESTINATION_DIR = relative_path_to('docs/implementation_guides/cli')
 TRANSFORM_PATH = -> (path) {
   if path == 'rust/README.md'
     "#{DESTINATION_DIR}.md"
-  elsif path == "rust/pact_verifier_cli/README.md"
+  elsif path == "rust/pact_verifier_cli/README.md" || path == "rust/pact_verifier_cli"
+    # the folder form is used when resolving links like [CLI](pact_verifier_cli)
     "#{CLI_DESTINATION_DIR}/pact-verifier.md"
   elsif path == "rust/pact_verifier_cli/CHANGELOG.md"
     "#{CLI_DESTINATION_DIR}/pact-verifier/changelog.md"
