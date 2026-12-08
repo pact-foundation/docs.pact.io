@@ -6,7 +6,7 @@ custom_edit_url: https://github.com/pact-foundation/pact-plugins/edit/main/docs/
 <!-- This file has been synced from the pact-foundation/pact-plugins repository. Please do not edit it directly. The URL of the source file can be found in the custom_edit_url value above -->
 
 > [!NOTE]
-> **Implementation phase:** Phase 1 (foundational). Deliver alongside [004](/implementation_guides/pact_plugins/docs/proposals/proposal_004_verification_contract_cleanup) before any other V2 interface work begins. See the [proposals README](/implementation_guides/pact_plugins/docs/proposals/readme) for the full delivery order.
+> **Implementation phase:** Phase 1 (foundational). Deliver alongside [004](/implementation_guides/pact_plugins/docs/proposals/proposal_004_verification_contract_cleanup) before any other V2 interface work begins. See the [proposals README](/implementation_guides/pact_plugins/docs/proposals) for the full delivery order.
 
 ## Summary
 
@@ -90,16 +90,49 @@ Future proposals must state which category each new capability belongs to.
 
 ## Initial capability set for Phase 1
 
-Phase 1 needs one real capability pair so the negotiation path is exercised end to end before later proposals add more
-behaviour. The first capability set is intentionally small and based on behaviour the current drivers and CSV plugin
-already rely on.
+Phase 1 needs one real capability set so the negotiation path is exercised end to end, in both directions, before
+later proposals add more behaviour. The first set is the interaction types themselves: there are three interaction
+types a Pact file can record, so there are three capabilities, one per type.
 
-- **Host capability: `interaction/request-response`**
-  - Meaning: the driver provides request/response-scoped interaction sections to V2 plugins where appropriate, instead
-    of flattening everything into one unscoped interaction block.
-  - Why first: the local CSV V2 plugin already relies on this shape for request-body matching and generation.
-- **Plugin capability: `interaction/request-response`**
-  - Meaning: the plugin understands request/response-scoped interaction sections and can safely consume them for its
-    V2 interaction and content APIs.
-  - Why first: it is a genuine plugin-side optional feature that can be exercised today without waiting for the later
-    callback proposals.
+| Capability | Interaction type | V4 type string |
+| --- | --- | --- |
+| `interaction/request-response` | Synchronous request/response | `Synchronous/HTTP` |
+| `interaction/message` | Asynchronous messages (one off or fire and forget) | `Asynchronous/Messages` |
+| `interaction/synchronous-message` | Synchronous messages (request/response, like gRPC) | `Synchronous/Messages` |
+
+The transport an interaction is carried over is a separate concern, covered by the `transport/*` catalogue entries -
+it is only history that the request/response interaction is the original Pact one carried over HTTP or HTTPS. A
+plugin that provides a transport says so with a `TRANSPORT` catalogue entry, independently of which interaction
+types it can handle.
+
+- **As host capabilities** they mean: the host can record interactions of this type in a Pact file, and so may hand
+  the plugin one. Each host registers them as `INTERACTION` catalogue entries, which is what `hostCapabilities` is
+  derived from.
+- **As plugin capabilities** they mean: the plugin understands interactions of this type and can consume them in its
+  V2 interaction, verification and content APIs.
+
+These are **optional** capabilities under the classification above, in both directions: a plugin that declares none
+still works, and a host that carries only some interaction types is limited rather than broken.
+
+## How the negotiated capabilities are used
+
+Both drivers check a plugin's declared interaction capabilities before handing it an interaction for verification -
+`prepare_validation_for_interaction` and `verify_interaction` in the Rust driver, `prepareValidationForInteraction`
+and `verifyInteraction` on the JVM. If the plugin is a V2 plugin that declared at least one interaction capability
+and the interaction's type is not among them, the driver fails with an error naming the plugin, the interaction type
+and the missing capability, rather than sending the interaction and letting the plugin fail further in with a less
+obvious error.
+
+A V2 plugin that declares no interaction capability at all is treated as supporting every type. That keeps V2
+plugins written before these capabilities existed working unchanged; declaring one is opting in to the check for all
+three.
+
+The verification calls are the right place because they are per-interaction. `ConfigureInteraction` is dispatched by
+content type and carries no interaction type at all, so there is nothing there to check - a plugin's content-matching
+capabilities are already scoped by its `CONTENT_MATCHER`/`CONTENT_GENERATOR` catalogue entries. `StartMockServer`
+carries whole-Pact interaction contents, and the Pact handed to a transport plugin's mock server can legitimately
+contain interactions belonging to other transports (see the `http-plus-grpc` example), so an interaction type the
+plugin did not declare is not an error there.
+
+Reference plugins in this repository declare no interaction capabilities yet, and so are unaffected. A plugin opts in
+when it wants the driver to enforce the boundary on its behalf.

@@ -1,6 +1,6 @@
 ---
 title: Changelog
-sidebar_label: 1.0.0 - Non-Beta release
+sidebar_label: 1.2.4 - Bugfix Release
 custom_edit_url: https://github.com/pact-foundation/pact-plugins/edit/main/drivers/jvm/CHANGELOG.md
 ---
 <!-- This file has been synced from the pact-foundation/pact-plugins repository. Please do not edit it directly. The URL of the source file can be found in the custom_edit_url value above -->
@@ -11,6 +11,122 @@ https://github.com/pact-foundation/pact-plugins/tree/main/drivers
 
 To generate the log, run `git log --pretty='* %h - %s (%an, %ad)'  TAGNAME..HEAD` replacing TAGNAME and HEAD as appropriate.
 
+
+* 3848aa3 - chore: bump version to 1.2.6 [skip ci] (Ronald Holshausen, Tue Sep 22 12:53:08 2026 +1000)
+* ca98eaa - chore: update changelog for release 1.2.5 [skip ci] (Ronald Holshausen, Tue Sep 22 12:51:58 2026 +1000)
+* fd6bca4 - refactor: update avro node consumer to use @pact-foundation/pact instead of pact-core (Ronald Holshausen, Tue Sep 22 12:09:34 2026 +1000)
+* 495e72a - feat: add Avro area calculator example with JVM and Node consumers (Ronald Holshausen, Tue Sep 22 11:54:09 2026 +1000)
+* 9cd2c14 - fix: proto number values that are whole numbers should be serialised as integers not floats (Ronald Holshausen, Tue Sep 22 10:01:27 2026 +1000)
+* a8fa2be - chore: bump version to 1.2.5 [skip ci] (Yousaf Nabi, Mon Sep 14 14:40:17 2026 +0100)
+* 1ef8a0e - chore: update changelog for release 1.2.4 [skip ci] (Yousaf Nabi, Mon Sep 14 14:28:56 2026 +0100)
+* 2785452 - Merge pull request #113 from pact-foundation/fix/crypto-provider-panic (Yousaf Nabi, Mon Sep 14 12:52:54 2026 +0100)
+* e4882d7 - fix: panic when there is no configured TLS provider (Yousaf Nabi, Sat Sep 12 05:08:05 2026 +0100)
+* 88ef4cb - chore: correct pact-plugin script location (Yousaf Nabi, Mon Sep 14 11:15:30 2026 +0100)
+* d8f338c - chore: bump pact-plugin-cli to 0.3.0 (Yousaf Nabi, Mon Sep 14 11:12:33 2026 +0100)
+* 3529a76 - chore(deps): update Dockerfile.rust to trixie (Yousaf Nabi, Mon Sep 14 11:11:38 2026 +0100)
+* 8453f59 - feat: add MCP plugin (Matt Fellows, Mon Aug 17 18:34:40 2026 +1000)
+* 95d9e35 - chore: bump version to 1.2.4 [skip ci] (Ronald Holshausen, Wed Aug 12 09:39:19 2026 +1000)
+* e2fff2d - chore: update changelog for release 1.2.3 [skip ci] (Ronald Holshausen, Wed Aug 12 09:38:39 2026 +1000)
+* 686bb8b - chore: bump version to 1.2.4 [skip ci] (Ronald Holshausen, Wed Aug 12 09:36:01 2026 +1000)
+
+# 1.2.3 - Maintenance Release
+
+* 789d715 - feat: Wire up the proposal 005 Phase 1 capability set (Ronald Holshausen, Tue Aug 11 16:50:37 2026 +1000)
+* 35e65d2 - ci: remove unused triage board workflow (JP-Ellis, Tue Aug 11 09:16:00 2026 +1000)
+* 34fb97f - chore(grpc-examples): Fix go example on Windows (Ronald Holshausen, Mon Aug 10 12:23:01 2026 +1000)
+* 65235e2 - chore(grpc-examples): Update go dependencies (Ronald Holshausen, Mon Aug 10 11:51:03 2026 +1000)
+* 45e6d5a - bump version to 0.3.1 (Ronald Holshausen, Mon Aug 10 11:36:17 2026 +1000)
+* 0099be5 - update changelog for release 0.3.0 (Ronald Holshausen, Mon Aug 10 11:35:49 2026 +1000)
+* baa5af0 - chore: update repository.index (Ronald Holshausen, Mon Aug 10 11:35:25 2026 +1000)
+* 3ca946b - chore(plugin-cli): Update dependencies + support v2 plugins (Ronald Holshausen, Mon Aug 10 11:12:58 2026 +1000)
+* 1a1e768 - chore: bump version to 1.2.3 [skip ci] (Ronald Holshausen, Mon Aug 10 09:46:38 2026 +1000)
+* ccd78fb - chore: update changelog for release 1.2.2 [skip ci] (Ronald Holshausen, Mon Aug 10 09:46:07 2026 +1000)
+* 178ae44 - chore: bump version to 1.2.3 [skip ci] (Ronald Holshausen, Mon Aug 10 09:42:40 2026 +1000)
+
+# 1.2.2 - Bugfix Release
+
+* 067c923 - docs: Record the two capability-negotiation gaps left open by the review (Ronald Holshausen, Fri Aug 7 17:12:25 2026 +1000)
+* ac0738c - docs: Correct proposal drift found reviewing 004-009 against the code (Ronald Holshausen, Fri Aug 7 17:05:09 2026 +1000)
+* 0f417ee - feat(drivers): Carry the test run ID on field-level requests (Ronald Holshausen, Fri Aug 7 17:05:09 2026 +1000)
+* ba229f5 - feat(jwt-plugin): Delegate a claim's matching rule back to the host framework (Ronald Holshausen, Fri Aug 7 16:09:37 2026 +1000)
+* 70b4ed3 - feat(drivers): Key core matching rules and generators by their rule name (Ronald Holshausen, Fri Aug 7 16:09:06 2026 +1000)
+* 6717591 - chore: Add a example that uses the credit card matcher (Ronald Holshausen, Thu Aug 6 16:41:24 2026 +1000)
+* 249b7ae - docs: Update docs with Host framework integration details (Ronald Holshausen, Thu Aug 6 16:01:53 2026 +1000)
+* cc2f0dd - chore: bump version to 1.2.2 [skip ci] (Ronald Holshausen, Thu Aug 6 15:15:32 2026 +1000)
+
+# 1.2.1 - Maintenance Release
+
+* f1805f1 - Revert "chore(jvm-driver): correct release script" (Ronald Holshausen, Thu Aug 6 15:06:30 2026 +1000)
+* fe5a9fb - chore: bump version to 1.2.2 [skip ci] (Ronald Holshausen, Thu Aug 6 15:00:52 2026 +1000)
+* 7310f1c - chore: update changelog for release 1.2.1 [skip ci] (Ronald Holshausen, Thu Aug 6 15:00:24 2026 +1000)
+* b71a36d - chore(jvm-driver): Revert gradle update (Ronald Holshausen, Thu Aug 6 14:53:23 2026 +1000)
+* 48f06b7 - chore(rust-driver): Update FFI and Pact test dependencies (Ronald Holshausen, Thu Aug 6 14:48:59 2026 +1000)
+* 7b35d9e - chore(jvm-driver): remove JDK 11 from CI (Ronald Holshausen, Thu Aug 6 14:45:22 2026 +1000)
+* 3cac183 - chore(jvm-driver): correct release script (Ronald Holshausen, Thu Aug 6 14:06:32 2026 +1000)
+* f80a543 - chore: Upgrade Gradle, Pact-JVM and Kotlin (Ronald Holshausen, Thu Aug 6 14:02:46 2026 +1000)
+* 95a9912 - chore(rust-driver): Update pact_models to 1.3.14 (Ronald Holshausen, Thu Aug 6 12:00:38 2026 +1000)
+* e15e362 - chore: bump version to 1.2.1 [skip ci] (Ronald Holshausen, Wed Aug 5 15:37:26 2026 +1000)
+
+# 1.2.0 - Support for field-level matchers and generators in v2 plugins
+
+* 7e22b0e - chore(jvm-driver): Bump version to 1.2.0 (Ronald Holshausen, Wed Aug 5 15:20:10 2026 +1000)
+* a78e1cd - chore: bump version to 1.2.1 [skip ci] (Ronald Holshausen, Wed Aug 5 15:13:30 2026 +1000)
+* e74a42c - chore: update changelog for release 1.2.0 [skip ci] (Ronald Holshausen, Wed Aug 5 15:13:03 2026 +1000)
+* 4218c4e - chore: Update driver version in examples (Ronald Holshausen, Wed Aug 5 14:58:58 2026 +1000)
+* b8cecf6 - chore(rust-driver): Bump version to 1.2.0 (Ronald Holshausen, Wed Aug 5 13:57:37 2026 +1000)
+* 7500916 - chore(rust-driver): Update FFI tests to use Pact FFI 0.5.6 (Ronald Holshausen, Wed Aug 5 11:46:59 2026 +1000)
+* bf044bd - Merge pull request #110 from pact-foundation/feat/field-level-matchers (Ronald Holshausen, Wed Aug 5 10:22:28 2026 +1000)
+* 99b3d10 - Merge branch 'main' into feat/field-level-matchers (Ronald Holshausen, Wed Aug 5 09:41:22 2026 +1000)
+* 7734c5f - chore(rust-driver): Update pact tests to use latest pact-consumer crate (Ronald Holshausen, Wed Aug 5 09:20:23 2026 +1000)
+* dc36dd5 - chore(rust-driver): Update pact-consumer in pact tests (Ronald Holshausen, Tue Aug 4 12:03:40 2026 +1000)
+* 589f57f - chore: bump version to 1.1.2 [skip ci] (Ronald Holshausen, Mon Aug 3 17:55:57 2026 +1000)
+* 91091ca - chore: update changelog for release 1.1.1 [skip ci] (Ronald Holshausen, Mon Aug 3 17:55:27 2026 +1000)
+* ab72a39 - chore(rust-driver): update mlua to 0.12.0 (Ronald Holshausen, Mon Aug 3 17:32:40 2026 +1000)
+* af4adc5 - chore: Update reqwest to 0.13.4 and set rustls-no-provider (Ronald Holshausen, Mon Aug 3 17:29:08 2026 +1000)
+* f1f2032 - chore: Update dependencies (Ronald Holshausen, Mon Aug 3 17:24:02 2026 +1000)
+* 6b7f439 - docs: document field-level matchers and generators for Lua plugins (Ronald Holshausen, Mon Aug 3 10:33:36 2026 +1000)
+* 3bb7e2c - feat(drivers): run field-level rules and generators in Lua plugins (Ronald Holshausen, Mon Aug 3 10:19:52 2026 +1000)
+* 6ca034c - feat(jvm-driver): add the field-level matcher and generator surface (Ronald Holshausen, Fri Jul 31 17:34:38 2026 +1000)
+* d5da67a - feat(rust-driver): add the field-level matcher and generator surface (Ronald Holshausen, Fri Jul 31 17:12:09 2026 +1000)
+* 842de5a - fix(drivers): match lookup_entry by name too, and scope the versioned fallback (Ronald Holshausen, Fri Jul 31 16:33:52 2026 +1000)
+* 98ff8c0 - fix(drivers): resolve catalogue entry keys by name, not by substring (Ronald Holshausen, Fri Jul 31 16:19:58 2026 +1000)
+* 6c82a44 - fix(drivers): make CatalogueEntryType the driver's own type, not the V1 proto enum (Ronald Holshausen, Fri Jul 31 15:43:30 2026 +1000)
+* 7b076dc - feat(proto): add field-level matcher and generator operations to the V2 interface (Ronald Holshausen, Fri Jul 31 15:21:54 2026 +1000)
+* 022d4e9 - Merge pull request #109 from stan-is-hate/chore/neutral-examples-arraycontains (Ronald Holshausen, Fri Jul 31 14:01:18 2026 +1000)
+* b6dff87 - doc: resolve proposal 006's sync/async question with the verified mechanism (Ronald Holshausen, Fri Jul 31 13:56:30 2026 +1000)
+* 481104b - doc: flesh out proposal 006 (field-level matchers and generators) (Ronald Holshausen, Fri Jul 31 11:49:15 2026 +1000)
+* 3a8d3d6 - chore(docs): use neutral examples in the arrayContains section (Stan Vodetskyi, Mon Jul 27 17:15:07 2026 -0700)
+* 5d7bc89 - fix: expose protobuf-java as an api dependency of the JVM driver (Ronald Holshausen, Wed Jul 22 10:56:28 2026 +1000)
+* fcc170c - chore: bump version to 1.1.1 [skip ci] (Ronald Holshausen, Wed Jul 22 09:44:01 2026 +1000)
+* 8398326 - chore: update changelog for release 1.1.0 [skip ci] (Ronald Holshausen, Wed Jul 22 09:43:34 2026 +1000)
+* 37bb954 - chore: bump version to 1.1.1 [skip ci] (Ronald Holshausen, Wed Jul 22 09:39:40 2026 +1000)
+
+# 1.1.0 - Host-provided matching and generation interface
+
+* 4e4e46c - chore: remove libc pin as libc has been updated (Ronald Holshausen, Wed Jul 22 09:14:35 2026 +1000)
+* 8b4956e - chore: Cleanup drivers and bump version to 1.1.0 (Ronald Holshausen, Tue Jul 21 17:12:41 2026 +1000)
+* 10bdb3a - Merge pull request #108 from pact-foundation/plugin-callback-model (Ronald Holshausen, Tue Jul 21 16:46:54 2026 +1000)
+* 7dddb63 - fix(rust-driver): commit driver_ffi/driver_pact_tests Cargo.lock to actually pin libc (Ronald Holshausen, Tue Jul 21 16:26:49 2026 +1000)
+* f5236a0 - fix(jvm-driver): detect ambiguous catalogue entry keys in resolveCapability (Ronald Holshausen, Tue Jul 21 16:13:32 2026 +1000)
+* ccc2c4f - fix(rust-driver): detect ambiguous catalogue entry keys in resolve_capability (Ronald Holshausen, Tue Jul 21 16:13:18 2026 +1000)
+* f3c4e47 - fix(rust-driver): pin libc &lt;0.2.187 to unblock Windows CI (Ronald Holshausen, Tue Jul 21 15:51:15 2026 +1000)
+* dfa2f3b - doc: correct proposal 007 - Lua host functions are done in both drivers (Ronald Holshausen, Tue Jul 21 15:21:33 2026 +1000)
+* 1321368 - feat(jvm-driver): add Lua host-function equivalents of the PluginHost callback (Ronald Holshausen, Tue Jul 21 15:20:54 2026 +1000)
+* 7af467b - doc: mark proposal 007's Lua host-function slice done (Ronald Holshausen, Tue Jul 21 15:07:01 2026 +1000)
+* a76138a - feat(rust-driver): add Lua host-function equivalents of the PluginHost callback (Ronald Holshausen, Tue Jul 21 15:06:29 2026 +1000)
+* 2dfa97a - doc: add sequencing section to proposal 009, marking 007's mechanism done (Ronald Holshausen, Tue Jul 21 13:53:15 2026 +1000)
+* 8be8152 - doc: mark proposal 007 sequencing steps 1-3 as done (Ronald Holshausen, Tue Jul 21 12:01:36 2026 +1000)
+* daf13c4 - feat(jvm-driver): extend PluginHost gRPC service with plugin callback dispatch (Ronald Holshausen, Tue Jul 21 12:00:19 2026 +1000)
+* 10d766d - feat(rust-driver): extend PluginHost gRPC service with plugin callback dispatch (Ronald Holshausen, Tue Jul 21 11:14:06 2026 +1000)
+* 9eb2501 - feat(jvm-driver): add core capability registry and wire it into content matching/generation (Ronald Holshausen, Fri Jul 17 16:54:43 2026 +1000)
+* 759aa52 - feat(driver): dispatch to registered core handlers for CORE catalogue entries (Ronald Holshausen, Fri Jul 17 16:45:42 2026 +1000)
+* 714ea70 - feat(driver): add core capability registry for host-provided handlers (Ronald Holshausen, Fri Jul 17 16:39:08 2026 +1000)
+* 25a2885 - doc: Updated proposals 007 and 009 with a concrete architecture (Ronald Holshausen, Fri Jul 17 16:06:23 2026 +1000)
+* d9bc3d1 - chore: bump version to 1.0.1 [skip ci] (Ronald Holshausen, Fri Jul 17 10:51:26 2026 +1000)
+* 57f22ff - chore: update changelog for release 1.0.0 [skip ci] (Ronald Holshausen, Fri Jul 17 10:50:56 2026 +1000)
+* 7de7a50 - chore: bump version to 1.0.1 [skip ci] (Ronald Holshausen, Fri Jul 17 10:47:56 2026 +1000)
+
+# 1.0.0 - Non-Beta release
 
 * 6c70d2f - chore: remove beta flag from driver versions (Ronald Holshausen, Fri Jul 17 10:19:16 2026 +1000)
 * 37318cd - feat: Support directory-style Lua modules vendored in the plugin directory (#107) (Ronald Holshausen, Fri Jul 3 15:26:46 2026 +1000)
@@ -662,7 +778,7 @@ To generate the log, run `git log --pretty='* %h - %s (%an, %ad)'  TAGNAME..HEAD
 * d16fb18 - chore: fix example readmes #10 (Ronald Holshausen, Thu Nov 3 16:41:17 2022 +1100)
 * 1757890 - chore: mv workflow to .github folder (Yousaf Nabi, Tue Oct 18 19:26:36 2022 +0100)
 * 54811fd - ci(docs): add trigger on docs to docs.pact.io (Yousaf Nabi, Tue Oct 18 19:25:55 2022 +0100)
-* cf2c273 - fix: flaky test when rnd number < 2 (Ronald Holshausen, Thu Oct 6 09:01:27 2022 +1100)
+* cf2c273 - fix: flaky test when rnd number &lt; 2 (Ronald Holshausen, Thu Oct 6 09:01:27 2022 +1100)
 * f9fc661 - bump version to 0.1.14 (Ronald Holshausen, Wed Oct 5 17:23:25 2022 +1100)
 * 8bd39f4 - update changelog for release 0.1.13 (Ronald Holshausen, Wed Oct 5 17:22:31 2022 +1100)
 * bb46108 - bump version to 0.1.7 (Ronald Holshausen, Wed Oct 5 16:56:23 2022 +1100)

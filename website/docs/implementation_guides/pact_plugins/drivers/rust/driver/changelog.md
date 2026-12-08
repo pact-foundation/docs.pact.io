@@ -1,6 +1,6 @@
 ---
 title: Changelog
-sidebar_label: 1.0.0 - Non-Beta release
+sidebar_label: 1.2.7 - Bugfix Release
 custom_edit_url: https://github.com/pact-foundation/pact-plugins/edit/main/drivers/rust/driver/CHANGELOG.md
 ---
 <!-- This file has been synced from the pact-foundation/pact-plugins repository. Please do not edit it directly. The URL of the source file can be found in the custom_edit_url value above -->
@@ -11,6 +11,78 @@ https://github.com/pact-foundation/pact-plugins/tree/main/drivers
 
 To generate the log, run `git log --pretty='* %h - %s (%an, %ad)' TAGNAME..HEAD .` replacing TAGNAME and HEAD as appropriate.
 
+
+* 09c58c4 - fix: validate plugin manifest paths to prevent directory traversal (MuhammadHassnain, Fri Oct 30 08:46:29 2026 -0700)
+* 7a290b6 - fix(driver): move to zip 9, since every zip 8 release is yanked (JP-Ellis, Fri Oct 16 15:33:56 2026 +1100)
+* 801c143 - fix(driver): enable chrono's clock feature (JP-Ellis, Fri Oct 16 14:07:39 2026 +1100)
+* ba8cb00 - fix: Protobuf plugin repo was moved to the pact foundation org (Ronald Holshausen, Mon Oct 5 14:47:45 2026 +1100)
+* af0b85d - chore: bump version to 1.2.7 [skip ci] (Ronald Holshausen, Mon Oct 5 10:22:11 2026 +1100)
+
+# 1.2.6 - Maintenance Release
+
+* 345a646 - chore: update repository.index [skip ci] (Ronald Holshausen, Mon Oct 5 10:20:26 2026 +1100)
+* adbc681 - chore(rust-driver): Use a BTreeMap for the repository to keep the entries in a deterministic order (Ronald Holshausen, Mon Oct 5 10:08:02 2026 +1100)
+* 3848aa3 - chore: bump version to 1.2.6 [skip ci] (Ronald Holshausen, Tue Sep 22 12:53:08 2026 +1000)
+
+# 1.2.5 - Bugfix Release
+
+* 9cd2c14 - fix: proto number values that are whole numbers should be serialised as integers not floats (Ronald Holshausen, Tue Sep 22 10:01:27 2026 +1000)
+* a8fa2be - chore: bump version to 1.2.5 [skip ci] (Yousaf Nabi, Mon Sep 14 14:40:17 2026 +0100)
+
+# 1.2.4 - Bugfix Release
+
+* e4882d7 - fix: panic when there is no configured TLS provider (Yousaf Nabi, Sat Sep 12 05:08:05 2026 +0100)
+* d8f338c - chore: bump pact-plugin-cli to 0.3.0 (Yousaf Nabi, Mon Sep 14 11:12:33 2026 +0100)
+* 95d9e35 - chore: bump version to 1.2.4 [skip ci] (Ronald Holshausen, Wed Aug 12 09:39:19 2026 +1000)
+
+# 1.2.3 - Maintenance Release
+
+* 789d715 - feat: Wire up the proposal 005 Phase 1 capability set (Ronald Holshausen, Tue Aug 11 16:50:37 2026 +1000)
+* 1a1e768 - chore: bump version to 1.2.3 [skip ci] (Ronald Holshausen, Mon Aug 10 09:46:38 2026 +1000)
+
+# 1.2.2 - Bugfix Release
+
+* 0f417ee - feat(drivers): Carry the test run ID on field-level requests (Ronald Holshausen, Fri Aug 7 17:05:09 2026 +1000)
+* ba229f5 - feat(jwt-plugin): Delegate a claim's matching rule back to the host framework (Ronald Holshausen, Fri Aug 7 16:09:37 2026 +1000)
+* 70b4ed3 - feat(drivers): Key core matching rules and generators by their rule name (Ronald Holshausen, Fri Aug 7 16:09:06 2026 +1000)
+* fe5a9fb - chore: bump version to 1.2.2 [skip ci] (Ronald Holshausen, Thu Aug 6 15:00:52 2026 +1000)
+
+# 1.2.1 - Maintenance Release
+
+* 95a9912 - chore(rust-driver): Update pact_models to 1.3.14 (Ronald Holshausen, Thu Aug 6 12:00:38 2026 +1000)
+* a78e1cd - chore: bump version to 1.2.1 [skip ci] (Ronald Holshausen, Wed Aug 5 15:13:30 2026 +1000)
+
+# 1.2.0 - Support for field-level matchers and generators in v2 plugins
+
+* b8cecf6 - chore(rust-driver): Bump version to 1.2.0 (Ronald Holshausen, Wed Aug 5 13:57:37 2026 +1000)
+* 99b3d10 - Merge branch 'main' into feat/field-level-matchers (Ronald Holshausen, Wed Aug 5 09:41:22 2026 +1000)
+* 589f57f - chore: bump version to 1.1.2 [skip ci] (Ronald Holshausen, Mon Aug 3 17:55:57 2026 +1000)
+* 3bb7e2c - feat(drivers): run field-level rules and generators in Lua plugins (Ronald Holshausen, Mon Aug 3 10:19:52 2026 +1000)
+* d5da67a - feat(rust-driver): add the field-level matcher and generator surface (Ronald Holshausen, Fri Jul 31 17:12:09 2026 +1000)
+* 842de5a - fix(drivers): match lookup_entry by name too, and scope the versioned fallback (Ronald Holshausen, Fri Jul 31 16:33:52 2026 +1000)
+* 98ff8c0 - fix(drivers): resolve catalogue entry keys by name, not by substring (Ronald Holshausen, Fri Jul 31 16:19:58 2026 +1000)
+* 6c82a44 - fix(drivers): make CatalogueEntryType the driver's own type, not the V1 proto enum (Ronald Holshausen, Fri Jul 31 15:43:30 2026 +1000)
+* 7b076dc - feat(proto): add field-level matcher and generator operations to the V2 interface (Ronald Holshausen, Fri Jul 31 15:21:54 2026 +1000)
+
+# 1.1.1 - Maintenance Release
+
+* ab72a39 - chore(rust-driver): update mlua to 0.12.0 (Ronald Holshausen, Mon Aug 3 17:32:40 2026 +1000)
+* af4adc5 - chore: Update reqwest to 0.13.4 and set rustls-no-provider (Ronald Holshausen, Mon Aug 3 17:29:08 2026 +1000)
+* f1f2032 - chore: Update dependencies (Ronald Holshausen, Mon Aug 3 17:24:02 2026 +1000)
+* fcc170c - chore: bump version to 1.1.1 [skip ci] (Ronald Holshausen, Wed Jul 22 09:44:01 2026 +1000)
+
+# 1.1.0 - Host-provided matching and generation interface
+
+* 4e4e46c - chore: remove libc pin as libc has been updated (Ronald Holshausen, Wed Jul 22 09:14:35 2026 +1000)
+* 8b4956e - chore: Cleanup drivers and bump version to 1.1.0 (Ronald Holshausen, Tue Jul 21 17:12:41 2026 +1000)
+* ccc2c4f - fix(rust-driver): detect ambiguous catalogue entry keys in resolve_capability (Ronald Holshausen, Tue Jul 21 16:13:18 2026 +1000)
+* a76138a - feat(rust-driver): add Lua host-function equivalents of the PluginHost callback (Ronald Holshausen, Tue Jul 21 15:06:29 2026 +1000)
+* 10d766d - feat(rust-driver): extend PluginHost gRPC service with plugin callback dispatch (Ronald Holshausen, Tue Jul 21 11:14:06 2026 +1000)
+* 759aa52 - feat(driver): dispatch to registered core handlers for CORE catalogue entries (Ronald Holshausen, Fri Jul 17 16:45:42 2026 +1000)
+* 714ea70 - feat(driver): add core capability registry for host-provided handlers (Ronald Holshausen, Fri Jul 17 16:39:08 2026 +1000)
+* d9bc3d1 - chore: bump version to 1.0.1 [skip ci] (Ronald Holshausen, Fri Jul 17 10:51:26 2026 +1000)
+
+# 1.0.0 - Non-Beta release
 
 * 6c70d2f - chore: remove beta flag from driver versions (Ronald Holshausen, Fri Jul 17 10:19:16 2026 +1000)
 * 37318cd - feat: Support directory-style Lua modules vendored in the plugin directory (#107) (Ronald Holshausen, Fri Jul 3 15:26:46 2026 +1000)

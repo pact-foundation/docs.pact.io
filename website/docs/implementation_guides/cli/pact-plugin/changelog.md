@@ -1,6 +1,6 @@
 ---
 title: pact-plugin-cli
-sidebar_label: 0.2.0 - [Feature Release]
+sidebar_label: 0.3.1 - Maintenance Release
 custom_edit_url: https://github.com/pact-foundation/pact-plugins/edit/main/cli/CHANGELOG.md
 ---
 <!-- This file has been synced from the pact-foundation/pact-plugins repository. Please do not edit it directly. The URL of the source file can be found in the custom_edit_url value above -->
@@ -11,6 +11,19 @@ https://github.com/pact-foundation/pact-plugins/tree/main/cli
 
 To generate the log, run `git log --pretty='* %h - %s (%an, %ad)' TAGNAME..HEAD .` replacing TAGNAME and HEAD as appropriate.
 
+
+* a0594be - chore: update repository.index (Ronald Holshausen, Mon Oct 5 10:31:13 2026 +1100)
+* 6533d33 - chore(plugin-cli): Update plugin driver to 1.2.6 (Ronald Holshausen, Mon Oct 5 10:29:41 2026 +1100)
+* 45e6d5a - bump version to 0.3.1 (Ronald Holshausen, Mon Aug 10 11:36:17 2026 +1000)
+
+# 0.3.0 - Update dependencies + support v2 plugins
+
+* baa5af0 - chore: update repository.index (Ronald Holshausen, Mon Aug 10 11:35:25 2026 +1000)
+* 3ca946b - chore(plugin-cli): Update dependencies + support v2 plugins (Ronald Holshausen, Mon Aug 10 11:12:58 2026 +1000)
+* 840fe24 - chore(plugin-cli): Updated lock file (Ronald Holshausen, Wed May 13 11:46:47 2026 +1000)
+* 3201483 - chore: update readme for docusaurus update (Kevin Rohan Vaz, Fri Mar 27 00:12:01 2026 +0530)
+
+# 0.2.0 - [Feature Release]
 
 * 77baf74 - chore: rename bin/pact-plugin (not pact-plugin-cli) (Yousaf Nabi, Fri Oct 31 16:16:53 2025 +0000)
 * 6a6a4f8 - feat!: rename binary to pact-plugin (Yousaf Nabi, Fri Oct 24 14:15:16 2025 +0100)

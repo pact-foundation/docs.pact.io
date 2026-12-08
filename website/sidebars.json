@@ -198,7 +198,13 @@
             "implementation_guides/pact_plugins/docs/content-matcher-design",
             "implementation_guides/pact_plugins/docs/matching-rule-definition-expressions",
             "implementation_guides/pact_plugins/docs/protocol-plugin-design",
-            "implementation_guides/pact_plugins/docs/writing-plugin-guide"
+            "implementation_guides/pact_plugins/docs/writing-plugin-guide",
+            "implementation_guides/pact_plugins/docs/lua-plugin-reference",
+            {
+              "Known Issues": [
+                "implementation_guides/pact_plugins/docs/known-issues/consumer-dsl-plugin-config-inconsistencies"
+              ]
+            }
           ]
         },
         {
@@ -220,6 +226,12 @@
         {
           "Examples": [
             {
+              "avro": ["implementation_guides/pact_plugins/examples/avro/area_calculator/readme"]
+            },
+            {
+              "credit card": ["implementation_guides/pact_plugins/examples/creditcard/readme"]
+            },
+            {
               "csv": ["implementation_guides/pact_plugins/examples/csv/readme"]
             },
             {
@@ -240,10 +252,24 @@
                 {
                   "jvm": [
                     "implementation_guides/pact_plugins/examples/grpc/area_calculator/consumer-jvm/readme",
-                    "implementation_guides/pact_plugins/examples/grpc/area_calculator/provider-jvm/readme"
+                    "implementation_guides/pact_plugins/examples/grpc/area_calculator/provider-jvm/readme",
+                    "implementation_guides/pact_plugins/examples/grpc/area_calculator/consumer-maven/readme",
+                    "implementation_guides/pact_plugins/examples/grpc/area_calculator/provider-maven/readme"
+                  ]
+                },
+                "implementation_guides/pact_plugins/examples/grpc/grpc_status/readme",
+                {
+                  "enums": [
+                    "implementation_guides/pact_plugins/examples/grpc/test_enums/consumer-jvm/readme"
                   ]
                 }
               ]
+            },
+            {
+              "JSON-RPC": ["implementation_guides/pact_plugins/examples/jsonrpc/sum_calculator/readme"]
+            },
+            {
+              "JWT": ["implementation_guides/pact_plugins/examples/jwt/readme"]
             },
             {
               "protobuf": [
@@ -270,7 +296,10 @@
         {
           "Plugins": [
             "implementation_guides/pact_plugins/plugins/readme",
+            "implementation_guides/pact_plugins/plugins/creditcard/readme",
             "implementation_guides/pact_plugins/plugins/csv/readme",
+            "implementation_guides/pact_plugins/plugins/jsonrpc/readme",
+            "implementation_guides/pact_plugins/plugins/jwt/readme",
             "implementation_guides/pact_plugins/plugins/protobuf/readme"
           ]
         },
@@ -279,7 +308,14 @@
             "implementation_guides/pact_plugins/docs/proposals/readme",
             "implementation_guides/pact_plugins/docs/proposals/proposal_001_v2_plugin_interface",
             "implementation_guides/pact_plugins/docs/proposals/proposal_002_support_script_language_plugins",
-            "implementation_guides/pact_plugins/docs/proposals/proposal_003_support_wasm_plugins"
+            "implementation_guides/pact_plugins/docs/proposals/proposal_003_support_wasm_plugins",
+            "implementation_guides/pact_plugins/docs/proposals/proposal_004_verification_contract_cleanup",
+            "implementation_guides/pact_plugins/docs/proposals/proposal_005_plugin_capability_negotiation_and_versioning",
+            "implementation_guides/pact_plugins/docs/proposals/proposal_006_field_level_matchers_and_generators",
+            "implementation_guides/pact_plugins/docs/proposals/proposal_007_driver_plugin_callback_model",
+            "implementation_guides/pact_plugins/docs/proposals/proposal_008_plugin_observability_and_logging",
+            "implementation_guides/pact_plugins/docs/proposals/proposal_009_host_provided_core_matching_and_generation",
+            "implementation_guides/pact_plugins/docs/proposals/proposal_010_support_python_script_plugins"
           ]
         }
       ]

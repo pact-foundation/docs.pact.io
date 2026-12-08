@@ -1,12 +1,12 @@
 ---
-title: Driver-plugin callback model (Draft)
-sidebar_label: Driver-plugin callback model (Draft)
+title: Driver-plugin callback model (In progress)
+sidebar_label: Driver-plugin callback model (In progress)
 custom_edit_url: https://github.com/pact-foundation/pact-plugins/edit/main/docs/proposals/007_Driver_plugin_callback_model.md
 ---
 <!-- This file has been synced from the pact-foundation/pact-plugins repository. Please do not edit it directly. The URL of the source file can be found in the custom_edit_url value above -->
 
 > [!NOTE]
-> **Implementation phase:** Phase 3 (new functionality). Requires [005](/implementation_guides/pact_plugins/docs/proposals/proposal_005_plugin_capability_negotiation_and_versioning) to be finalised. Design in parallel with [006](/implementation_guides/pact_plugins/docs/proposals/proposal_006_field_level_matchers_and_generators). Required by [009](/implementation_guides/pact_plugins/docs/proposals/proposal_009_host_provided_core_matching_and_generation). See the [proposals README](/implementation_guides/pact_plugins/docs/proposals/readme) for the full delivery order.
+> **Implementation phase:** Phase 3 (new functionality). The mechanism is implemented in both drivers - the registry and traits, the extended `PluginHost` service with cycle detection and deadlines, the `is_core()` dispatch, and the Lua host functions - and [006](/implementation_guides/pact_plugins/docs/proposals/proposal_006_field_level_matchers_and_generators) and [009](/implementation_guides/pact_plugins/docs/proposals/proposal_009_host_provided_core_matching_and_generation) are both built on it. What remains is the WASM transport, which is blocked on [003](/implementation_guides/pact_plugins/docs/proposals/proposal_003_support_wasm_plugins). See [Sequencing](#sequencing) for the current state and the [proposals README](/implementation_guides/pact_plugins/docs/proposals) for the full delivery order.
 
 ## Summary
 

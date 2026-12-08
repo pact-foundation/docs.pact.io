@@ -153,6 +153,38 @@ class MarkdownFileContents
     end
   end
 
+  # MDX treats {...} as a JavaScript expression, so text like ${pactbroker.pactUrl}
+  # or {uuid} in a changelog breaks the docs build. Escape braces that are outside
+  # fenced code blocks (including fences inside blockquotes) and inline code.
+  # A '<' that cannot start a tag (eg. "pin libc <0.2.187") also breaks MDX, so it
+  # is escaped too; real tags like <details> or </br> are left alone.
+  def escape_mdx_expressions
+    in_code_block = false
+    @lines = lines.collect do | line |
+      line = line.dup.force_encoding('UTF-8')
+      if line.sub(/\A(\s*>)*\s*/, '').start_with?('```', '~~~')
+        in_code_block = !in_code_block
+        next line
+      end
+      next line if in_code_block || !line.match?(/[{}<]/)
+
+      in_backticks = false
+      chars = line.chars
+      chars.each_with_index.collect do | char, index |
+        in_backticks = !in_backticks if char == '`'
+        next char if in_backticks || chars[index - 1] == '\\' && index > 0
+
+        if char == '{' || char == '}'
+          "\\#{char}"
+        elsif char == '<' && !chars[index + 1].to_s.match?(%r{[A-Za-z/!]})
+          '&lt;'
+        else
+          char
+        end
+      end.join
+    end
+  end
+
   private
 
   def header_lines
@@ -206,14 +238,17 @@ def select_actions(custom_actions, path)
     .collect(&:last)
 end
 
-def process_file(path, content, path_transformer, custom_actions, comment, source_file_paths, source_repository_slug, branch = 'master')
+def process_file(path, content, path_transformer, custom_actions, comment, source_file_paths, source_repository_slug, branch = 'master', readme_links_to_folder: false)
   destination = path_transformer.call(path)
   fields = { custom_edit_url: "https://github.com/#{source_repository_slug}/edit/#{branch}/#{path}" }
   md_file_contents = MarkdownFileContents.new(content.split("\n"), fields, [comment])
   select_actions(custom_actions, path).each { |action| action.call(md_file_contents) }
+  md_file_contents.escape_mdx_expressions if File.basename(path).casecmp?('CHANGELOG.md')
   if source_file_paths && source_repository_slug
     link_transformer = -> (path){
-      path_transformer.call(path).delete_prefix('website/docs').chomp('.md')
+      link = path_transformer.call(path).delete_prefix('website/docs').chomp('.md')
+      # Docusaurus serves a README.md without a slug as its folder's index page
+      readme_links_to_folder ? link.sub(%r{/readme\z}, '') : link
     }
     md_file_contents.absolutize_links(source_repository_slug, link_transformer, path, source_file_paths, branch)
   end
@@ -224,10 +259,10 @@ def process_file(path, content, path_transformer, custom_actions, comment, sourc
   md_file_contents
 end
 
-def sync(source_repository_slug, include_filter, ignore_filter, path_transformer, actions, branch = 'master')
+def sync(source_repository_slug, include_filter, ignore_filter, path_transformer, actions, branch = 'master', readme_links_to_folder: false)
   file_list = get_file_list(source_repository_slug, include_filter, ignore_filter, branch)
   processed_files = each_file(file_list) do |path, content|
     process_file(path, content, path_transformer, actions, edit_comment_for(source_repository_slug),
-                 file_list.collect(&:path), source_repository_slug, branch)
+                 file_list.collect(&:path), source_repository_slug, branch, readme_links_to_folder: readme_links_to_folder)
   end
 end

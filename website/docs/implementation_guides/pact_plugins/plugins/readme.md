@@ -10,9 +10,19 @@ custom_edit_url: https://github.com/pact-foundation/pact-plugins/edit/main/plugi
 https://github.com/pact-foundation/pact-plugins/tree/main/plugins
 
 
+## Credit card
+
+Plugin providing a field-level matching rule and generator for credit card numbers, written in Lua. The reference
+implementation for [proposal 006](https://github.com/pact-foundation/pact-plugins/blob/main/docs/proposals/006_Field_level_matchers_and_generators.md); not runnable until
+that lands.
+
 ## CSV
 
 Plugin to support comma-separated text payloads, written in Rust.
+
+## JWT
+
+Plugin to support signed JSON Web Tokens as request/response bodies, written in Lua.
 
 ## JSON-RPC
 
