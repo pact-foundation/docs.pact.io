@@ -10,7 +10,7 @@ If you've seen a really good talk that's not on this list, please submit [a PR t
 
 **Articles**
 
-- [PACT Contract Testing – Because Not Everything Needs Full Integration Tests (Microsoft)](https://devblogs.microsoft.com/ise/pact-contract-testing-because-not-everything-needs-full-integration-tests/#what-is-pact)
+- [PACT Contract Testing – Because Not Everything Needs Full Integration Tests (Microsoft)](https://devblogs.microsoft.com/frontier-engineering/pact-contract-testing-because-not-everything-needs-full-integration-tests/)
 - [Contract Testing with Examples (JS/TS, Golang + PHP)](https://sarvendev.com/posts/contract-testing-on-examples/)
 - [Leverage Consumer-Driven Tests to Prevent Integration Failures Across Distributed Services](https://configr.medium.com/mastering-contract-testing-in-python-with-pact-for-reliable-microservices-0e09f360fbbb)
 
