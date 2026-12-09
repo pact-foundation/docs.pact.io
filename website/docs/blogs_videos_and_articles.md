@@ -6,6 +6,12 @@ Check out the official Pact blog at [docs.pact.io/blog](https://docs.pact.io/blo
 
 If you've seen a really good talk that's not on this list, please submit [a PR to this page](https://github.com/pact-foundation/docs.pact.io/blob/master/website/docs/blogs_videos_and_articles.md) with the new link.
 
+## 2026
+
+**Articles**
+
+- [Mocked API, contract test or E2E: which catches a breaking API change? (FrontendAtlas)](https://frontendatlas.com/javascript/trivia/js-mocked-api-vs-contract-test-vs-e2e)
+
 ## 2025
 
 **Articles**
