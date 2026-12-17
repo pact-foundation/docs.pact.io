@@ -256,6 +256,23 @@ Stick to local files or a separate test broker, and verify with `janus verify`.
 
 :::
 
+## Do my pacts change format?
+
+Not unless you choose to change them. Neither Janus nor the Pact Broker converts your pacts automatically:
+
+- **Verifying with Janus** reads your V1 to V4 pacts and leaves them as they are.
+- **Publishing to the broker** stores whatever you send it, whether that's a pact or a Janus contract.
+- **Moving a consumer's tests to Janus** is what changes the format. From then on, those tests write Janus contracts.
+
+You can also convert a pact yourself with `./janus upgrade my-pact.json --write my-contract.janus.json`. It tells you about anything it couldn't carry across, and your original pact stays where it is. You don't need to do this to verify a pact.
+
+There's currently no command to turn a Janus contract back into a pact. If you change your mind, switch your test's import back and it'll write pacts again.
+
+That makes the order important:
+
+1. **Move provider verification to Janus first.** It reads both formats, so your consumers don't have to change anything.
+2. **Then move consumers one at a time**, once every provider they talk to verifies with Janus.
+
 ## What's under the hood?
 
 Here's the short version for the curious:
