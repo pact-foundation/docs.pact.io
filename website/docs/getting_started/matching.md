@@ -114,7 +114,53 @@ animal_service.given("an alligator named Mary exists").
 
 ### Query params
 
-Query params can be specified as a string or a hash. When specified as a string, an exact match will be performed. You may use a Pact::Term, but only over the query string as a whole. _Note that the query params must already be URL encoded in the expectation, and thus must be a string._
+Keep the path and query separate in a Pact interaction. For example, use `/search` for the path and put `tag=red` in the query.
+
+#### Pact file format
+
+How the query is stored in a Pact file depends on the specification version. In versions 1 and 2, the request stores a URL-encoded query string without the initial `?`:
+
+```json
+{
+  "method": "GET",
+  "path": "/search",
+  "query": "tag=red&tag=blue&term=red+%26+blue"
+}
+```
+
+[Pact specification version 3](https://github.com/pact-foundation/pact-specification/tree/version-3#query-strings-are-stored-as-map-instead-of-strings) changed the representation to a map of unencoded names to lists of unencoded values. Version 4 uses the same representation:
+
+```json
+{
+  "method": "GET",
+  "path": "/search",
+  "query": {
+    "tag": ["red", "blue"],
+    "term": ["red & blue"]
+  }
+}
+```
+
+In a V3 or V4 Pact file, use strings even for numbers such as `"8"`. Do not percent-encode the names or values in the map: enter `"red & blue"`, not `"red+%26+blue"`.
+
+#### What the verifier sends
+
+The reference verifier encodes each name and value when it builds the URL. A list of values produces repeated parameters in list order. Do not rely on the ordering of different parameter names.
+
+| V3 or V4 `query` value | Query string sent, without `?` |
+| --- | --- |
+| `{"tag": ["red", "blue"]}` | `tag=red&tag=blue` |
+| `{"tag": ["red,blue"]}` | `tag=red%2Cblue` |
+| `{"tag[]": ["red", "blue"]}` | `tag%5B%5D=red&tag%5B%5D=blue` |
+| `{"tag[0]": ["red"], "tag[1]": ["blue"]}` | `tag%5B0%5D=red&tag%5B1%5D=blue` |
+| `{"term": ["red & blue"]}` | `term=red+%26+blue` |
+| `{"label": [""]}` | `label=` |
+
+Bracketed names such as `tag[]` are literal keys, not nested objects. A comma within a value is part of that one value; Pact does not split it into multiple parameters. Pact uses standard query parameters of the form `name=value` separated by `&`. It does not interpret a custom syntax such as `?foo:1;bar:2` as two named parameters.
+
+#### Ruby DSL examples
+
+The Ruby DSL used on this page accepts either an already URL-encoded string or a hash of unencoded parameters. When you pass a string, you can use `Pact::Term` to match the query string as a whole.
 
 ```ruby
 animal_service.given("some alligators exist").
@@ -126,7 +172,7 @@ animal_service.given("some alligators exist").
   ...
 ```
 
-Alternatively, if the order of the query parameters does not matter, you can specify the query as a hash. You can embed Pact::Terms or Pact::SomethingLike inside the hash. Remember that all query params will be parsed to strings, so don't use a SomethingLike with a number.
+To match by parameter name instead of the ordering of the names in the query string, pass a hash. You can embed `Pact::Term` or `Pact::SomethingLike` inside the hash. Remember that all query params will be parsed to strings, so don't use a SomethingLike with a number.
 
 ```ruby
 animal_service.given("some alligators exist").
