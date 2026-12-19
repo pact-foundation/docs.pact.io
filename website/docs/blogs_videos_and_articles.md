@@ -6,11 +6,17 @@ Check out the official Pact blog at [docs.pact.io/blog](https://docs.pact.io/blo
 
 If you've seen a really good talk that's not on this list, please submit [a PR to this page](https://github.com/pact-foundation/docs.pact.io/blob/master/website/docs/blogs_videos_and_articles.md) with the new link.
 
+## 2026
+
+**Articles**
+
+- [Mocked API, contract test or E2E: which catches a breaking API change? (FrontendAtlas)](https://frontendatlas.com/javascript/trivia/js-mocked-api-vs-contract-test-vs-e2e)
+
 ## 2025
 
 **Articles**
 
-- [PACT Contract Testing – Because Not Everything Needs Full Integration Tests (Microsoft)](https://devblogs.microsoft.com/ise/pact-contract-testing-because-not-everything-needs-full-integration-tests/#what-is-pact)
+- [PACT Contract Testing – Because Not Everything Needs Full Integration Tests (Microsoft)](https://devblogs.microsoft.com/frontier-engineering/pact-contract-testing-because-not-everything-needs-full-integration-tests/)
 - [Contract Testing with Examples (JS/TS, Golang + PHP)](https://sarvendev.com/posts/contract-testing-on-examples/)
 - [Leverage Consumer-Driven Tests to Prevent Integration Failures Across Distributed Services](https://configr.medium.com/mastering-contract-testing-in-python-with-pact-for-reliable-microservices-0e09f360fbbb)
 
